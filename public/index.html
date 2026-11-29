@@ -99,6 +99,21 @@
         <section class="agents" aria-labelledby="datum">
           <h4 id="datum" class="subhead">Datum: ask the drawings a question</h4>
           <p>Datum is Leaderline's built-in AI assistant. Ask it what a builder would ask, like “Which window goes in Room 201?” or “How many doors are on the second floor?”, and it answers from the drawings themselves. Every fact links to the exact spot on the sheet where it's written, so it can be checked in one tap. When the drawings don't say, Datum says so instead of guessing.</p>
+          <figure class="loop">
+            <div class="loop-frame">
+              <picture>
+                <source srcset="/video/datum-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="/video/datum-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Datum's answer to “What size is the front door?”: the front door is door type A, 36&quot; × 84&quot;, with a citation to the door schedule on sheet A4.3.">
+              </picture>
+              <video autoplay muted loop playsinline preload="none" width="1600" height="1000" aria-hidden="true">
+                <source data-src="/video/datum-dark.webm" type="video/webm" media="(prefers-color-scheme: dark)">
+                <source data-src="/video/datum-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
+                <source data-src="/video/datum-light.webm" type="video/webm">
+                <source data-src="/video/datum-light.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption>Asked “What size is the front door?”, Datum finds 36"&nbsp;×&nbsp;84" on the door schedule and cites sheet A4.3. Opening the citation shows that row on the sheet.</figcaption>
+          </figure>
           <h4 class="subhead">Use it from Claude or ChatGPT</h4>
           <p>Leaderline also plugs into Claude and ChatGPT through MCP, the standard way AI assistants connect to other apps. Someone can ask their own assistant about a project, have it draft an RFI (a formal question to the architect) or count the doors and windows, and see the cited spot on the drawing right in the chat. Assistants only see the projects that person can open, and they can't change anything unless the person allows it.</p>
           <figure>
@@ -194,5 +209,22 @@
     <div><span class="label">Sheet no.</span><strong>A0.1</strong></div>
     <p class="credit">Drawings shown are <a href="https://freefarmhouse.com">American Farmhouse</a> by Jay Osborne, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, and a synthetic test set.</p>
   </footer>
+  <script>
+    // The Datum loop loads only when it's near the screen, and not at all with reduced motion: the poster stays.
+    (() => {
+      const video = document.querySelector('.loop video');
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!video || still.matches) return;
+      still.addEventListener('change', (e) => e.matches && video.pause());
+      // A source's media query is read when the video loads, so load again when the theme changes.
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => video.currentSrc && video.load());
+      new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        for (const source of video.querySelectorAll('source')) source.src = source.dataset.src;
+        video.load();
+      }, { rootMargin: '600px 0px' }).observe(video);
+    })();
+  </script>
 </body>
 </html>
