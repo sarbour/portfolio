@@ -179,6 +179,16 @@ figcaption { margin-top: 0.625rem; font-size: 0.9375rem; color: var(--muted); ma
   border-radius: 8px;
   outline: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); outline-offset: -1px;
 }
+/* The desktop and phone loops as one pair, the same height side by side: the columns follow
+   their aspect ratios (16:10 and 720:1558). On a phone they stack, the phone at a phone's width. */
+.devices { display: grid; grid-template-columns: minmax(0, 3.46fr) minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
+.devices figcaption { grid-column: 1 / -1; }
+.phone .loop-frame img, .phone .loop-frame video { border-radius: 18px; }
+@media (max-width: 40rem) {
+  .devices { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .devices .phone { width: 13rem; }
+  .devices figcaption { margin-top: 0; }
+}
 .proof { color: var(--muted); max-width: 40rem; margin-bottom: 0; }
 .proof .label { display: block; margin-bottom: 0.125rem; }
 
