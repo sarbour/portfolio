@@ -28,7 +28,7 @@ public/            everything that's served
   img/             Leaderline screenshots, light and dark versions
   og.png           the card shown when the link is shared
   resume.pdf       the résumé the page links to
-docs/              images for this README and the five-second test (not deployed)
+docs/              README images, the share card's source, the five-second test (not deployed)
 wrangler.jsonc     Cloudflare Workers config: serves public/ at spencerarbour.com
 ```
 
@@ -45,6 +45,14 @@ Then open http://localhost:8080.
 Every push to `main` deploys to Cloudflare Workers through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), using the `CLOUDFLARE_API_TOKEN` repository secret. `npx wrangler deploy` does the same by hand.
 
 To add a project to the page, copy the `<article class="project">` block in `public/index.html`.
+
+## Share card
+
+`public/og.png` is the card shown when the link is shared. Its source is `docs/og.html`, drawn with the site's own fonts and mark. After changing it, render it again from the repository root:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot=public/og.png "file://$PWD/docs/og.html"
+```
 
 ## Commits and pull requests
 

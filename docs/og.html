@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- The share card (public/og.png), 1200×630. Render it with: README.md › Share card -->
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: "Barlow"; font-weight: 400; src: url("../public/fonts/barlow-400.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("../public/fonts/barlow-condensed-500.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../public/fonts/barlow-condensed-600.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1200px; height: 630px; background: #f5f3ee; color: #1b1a18; }
+  .sheet { position: absolute; left: 40px; top: 40px; width: 1120px; height: 550px; box-sizing: border-box; border: 3px solid #1b1a18; }
+  .mark { position: absolute; left: 80px; top: 72px; width: 100px; height: 100px; fill: none; stroke: #1b1a18; stroke-linecap: round; stroke-linejoin: round; }
+  .mark .ring, .mark .bar { stroke-width: 3; }
+  .mark .glyph { stroke-width: 3.4; }
+  h1 { position: absolute; left: 79px; top: 199px; margin: 0; font: 600 112px/1 "Barlow Condensed"; letter-spacing: -0.02em; }
+  p { position: absolute; left: 80px; top: 328px; width: 640px; margin: 0; font: 400 34px/1.38 Barlow; color: #605e59; }
+  .block { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; border-top: 2px solid #1b1a18; display: grid; grid-template-columns: 484px 482px 1fr; }
+  .block div { display: flex; align-items: center; padding-left: 24px; border-right: 2px solid #1b1a18; font: 500 21px/1 "Barlow Condensed"; letter-spacing: 0.12em; text-transform: uppercase; }
+  .block div:last-child { border-right: 0; }
+  .block b { font-weight: 600; color: #b8331b; margin-left: 0.4em; }
+</style></head>
+<body>
+  <div class="sheet">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="ring" cx="32" cy="32" r="28"/>
+      <path class="bar" d="M4 32H60"/>
+      <path class="glyph" transform="translate(32 18.6) scale(1.12) translate(-31.9 -19.05)" d="M37.2 14.4C36 12.8 34.2 12 32 12C29 12 26.8 13.5 26.8 15.7C26.8 17.9 28.8 18.6 32 19.1C35.4 19.6 37.4 20.5 37.4 22.6C37.4 24.8 35.1 26.1 32 26.1C29.4 26.1 27.5 25.3 26.4 23.7"/>
+      <path class="glyph" transform="translate(32 45.4) scale(1.12) translate(-32 -45)" d="M25.8 52.2L32 37.8L38.2 52.2M28.2 46.8H35.8"/>
+    </svg>
+    <h1>Spencer Arbour</h1>
+    <p>AI engineer building agents for construction. Former structural engineer.</p>
+    <div class="block">
+      <div>spencerarbour.com</div>
+      <div>Seattle, WA</div>
+      <div>Sheet<b>A0.1</b></div>
+    </div>
+  </div>
+</body></html>
