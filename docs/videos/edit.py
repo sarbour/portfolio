@@ -46,40 +46,24 @@ def datum():
         (M['sheetClear'], M['sheetHeld'], 3.0),            # the cited spot, held
         (M['sheetHeld'], M['libraryAgain'] - 0.4, 2.4),    # back to the library
     ]
-    ask = B['askbox']
-    ASK = frame_on((ask['x'] - 30, ask['y'] - 160, ask['x'] + ask['width'] + 90, ask['y'] + ask['height'] + 10), 1.0)
-    paras = B['answerParas']
-    q, p0 = paras[0], paras[1]
-    ANSWER = frame_on(union(q, *paras[1:]), 1.08)
-    # The answer's opening line, read left to right in a window narrow enough to read on a phone.
-    cite = B['cite']
-    RW = 420
-    ry = (q['y'] + p0['y'] + 30) / 2
-    FIRST_L = (p0['x'] - 12 + RW / 2, ry, RW)
-    FIRST_R = (cite['x'] + cite['width'] + 14 - RW / 2, ry, RW)
-    CITE = frame_on(union(p0, cite, q), 1.12)
+    # The whole Datum card, title bar to question box, so nothing of it is cut off; held from the
+    # question to the citation. The card grows upward as the answer lands, so frame where it ends up.
+    ask, log = B['askbox'], B['log']
+    CARD = frame_on((log['x'] - 16, log['y'] - 64, log['x'] + log['width'] + 16, ask['y'] + ask['height'] + 8), 1.04)
     hb = highlight_box()
-    # Wide enough to keep the schedule's heading and columns in view; a little above the box for the heading.
-    SPOT = frame_on(hb, 1.0, 0)
-    SPOT = (SPOT[0] + 40, SPOT[1] - 50, max((hb[2] - hb[0]) * 1.5, 820))
-    if hb[2] - hb[0] > 300:
-        # A whole row boxed, at a small zoom: read its start (mark, size, material) under the heading instead.
-        SPOT = (hb[0] + 170, hb[1] + 28, 380)
+    # One slow push toward the cited spot, wide enough to keep the schedule round it in view.
+    SPOT = ((hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2, max((hb[2] - hb[0]) * 1.4, 760))
 
     def keys(O, total):
         return [
             (0, FULL), (O[1], FULL),
-            (O[1] + 1.0, ASK), (O[3] + 0.25, ASK),          # the steps show above the box
-            (O[3] + 1.0, ANSWER), (O[4] + 0.2, ANSWER),
-            (O[4] + 0.9, FIRST_L), (O[4] + 1.2, FIRST_L),
-            (O[4] + 2.5, FIRST_R), (O[5] - 0.2, FIRST_R),
-            (O[5] + 0.35, CITE), (O[6] + 0.1, CITE),
-            (O[6] + 1.1, FULL), (O[7], FULL),
-            (O[7] + 2.2, SPOT), (O[8] + 0.2, SPOT),
-            (O[8] + 1.1, FULL), (total, FULL),
+            (O[1] + 1.2, CARD), (O[6] + 0.2, CARD),        # typed, answered, the citation pressed
+            (O[6] + 1.4, FULL), (O[7], FULL),              # the sheet opens at the spot
+            (O[7] + 2.6, SPOT), (O[8] + 0.2, SPOT),
+            (O[8] + 1.4, FULL), (total, FULL),
         ]
-    # The poster: the question, the answer and its citation, framed whole.
-    return seg, keys, lambda O: O[3] + 1.15
+    # The poster: the card with the question, the answer and its citation.
+    return seg, keys, lambda O: O[4] + 1.0
 
 
 def highlight_box():
@@ -99,7 +83,7 @@ def highlight_box():
 
 
 def nav():
-    """A walk round the app, mostly at real speed and full frame; in close for the search results."""
+    """A walk round the app, at real speed and full frame."""
     seg = [
         (0.05, M['toList'], 0.9),                          # the library, as thumbnails
         (M['toList'], M['list'] + 1.2, None),              # to the List layout
@@ -113,19 +97,9 @@ def nav():
         (M['sectionShown'] + 1.2, M['library'] + 0.2, None),  # back to the library
         (M['library'] + 0.2, M['libraryAgain'] - 0.3, 1.6),   # settle
     ]
-    LIST = (VW / 2 + 100, 312, 1000)
-    # The results list, and the search field above it.
-    p = B['palette']
-    PALETTE = frame_on((p['x'], p['y'] - 56, p['x'] + p['width'], p['y'] + p['height']), 1.1)
-
+    # Full frame throughout: the app's own zoom and pan are the moves.
     def keys(O, total):
-        return [
-            (0, FULL), (O[1], FULL),
-            (O[1] + 0.9, LIST), (O[2] + 0.1, LIST),
-            (O[2] + 0.9, FULL), (O[7] + 0.4, FULL),
-            (O[7] + 1.0, PALETTE), (O[8] + 0.35, PALETTE),
-            (O[8] + 1.0, FULL), (total, FULL),
-        ]
+        return [(0, FULL), (total, FULL)]
     # The poster: the plan zoomed in on the kitchen, the viewer's tools round it.
     return seg, keys, lambda O: O[6] + 0.1
 
