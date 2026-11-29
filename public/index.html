@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Spencer Arbour</title>
   <meta name="description" content="Software engineer building AI for construction. Former structural engineer. Creator of Leaderline.">
   <meta property="og:title" content="Spencer Arbour">
@@ -13,9 +14,8 @@
   <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
+  <link rel="preload" href="/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -56,7 +56,10 @@
         <p class="lede">A web app for construction drawing sets. Upload a PDF, and every page is filed as a sheet under its discipline, compared with the issue before it, and read into a 3D model of the building. The model comes from the drawing's own lines and words, with nothing modelled by hand.</p>
 
         <figure class="wide">
-          <img src="/img/leaderline-model.jpg" width="1600" height="1000" alt="Leaderline's 3D view of a two-storey farmhouse, raised from its floor plans, with level lines labelled ROOF RIDGE +29'-2&quot;, ROOF EAVE +20'-0&quot;, 2ND FLOOR +10'-0&quot; and 1ST FLOOR +0'-0&quot;.">
+          <picture>
+            <source srcset="/img/leaderline-model-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/leaderline-model.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt="Leaderline's 3D view of a two-storey farmhouse, raised from its floor plans, with level lines labelled ROOF RIDGE +29'-2&quot;, ROOF EAVE +20'-0&quot;, 2ND FLOOR +10'-0&quot; and 1ST FLOOR +0'-0&quot;.">
+          </picture>
           <figcaption>The sample set raised into 3D. Walls come from the heaviest line weight on each plan, floor heights from the level marks on the sections, and the roof from its slope symbols.</figcaption>
         </figure>
 
@@ -85,17 +88,26 @@
 
         <div class="pair">
           <figure>
-            <img src="/img/leaderline-viewer.jpg" width="1600" height="1000" loading="lazy" alt="The sheet viewer in dark mode showing the farmhouse cover sheet, with the markup tool rail on the left.">
+            <picture>
+            <source srcset="/img/leaderline-viewer-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/leaderline-viewer.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The sheet viewer showing the farmhouse cover sheet, with the markup tool rail on the left.">
+          </picture>
             <figcaption>The viewer, with its markup tools.</figcaption>
           </figure>
           <figure>
-            <img src="/img/leaderline-changes.jpg" width="1600" height="1000" loading="lazy" alt="A foundation plan, version 2 of 2, with a red revision cloud carried over from the earlier issue.">
-            <figcaption>A revision cloud carried onto a reissued sheet.</figcaption>
+            <picture>
+            <source srcset="/img/leaderline-changes-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/leaderline-changes.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="A first floor plan, version 2 of 2, with the Changes view on: a new partition and two title block entries are boxed, and a banner says one area of the drawing and the title block changed since the Permit Set.">
+          </picture>
+            <figcaption>What changed since the last issue, boxed on the sheet.</figcaption>
           </figure>
         </div>
 
         <figure class="wide">
-          <img src="/img/leaderline-roof-report.jpg" width="1600" height="1000" loading="lazy" alt="The Roof report: planes by pitch with eave and top heights, edge lengths by type, and how far the computed hip and ridge land from the ones drawn.">
+          <picture>
+            <source srcset="/img/leaderline-roof-report-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/leaderline-roof-report.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The Roof report: planes by pitch with eave and top heights, edge lengths by type, and how far the computed hip and ridge land from the ones drawn.">
+          </picture>
           <figcaption>The roof report. Ridges and hips aren't read from the drawing; they come from where the planes meet, and how far they land from the drawn ones is shown as a check.</figcaption>
         </figure>
 

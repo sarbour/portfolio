@@ -1,4 +1,10 @@
 /* Brand: drafting paper, ink, and one redline accent. */
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("/fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("/fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("/fonts/barlow-condensed-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("/fonts/barlow-condensed-600.woff2") format("woff2"); }
+
 :root {
   --paper: #f5f3ee;
   --ink: #1b1a18;
@@ -7,6 +13,8 @@
   --redline: #b8331b;
   --surface: #ffffff;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-pen: cubic-bezier(0.65, 0, 0.35, 1);
+  --heavy: 2px;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -31,6 +39,7 @@ body {
   font: 400 1.0625rem/1.6 Barlow, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background-color 250ms ease, color 250ms ease; /* soften a system theme switch */
 }
 
 ::selection { background: color-mix(in srgb, var(--redline) 22%, transparent); }
@@ -75,24 +84,27 @@ p, dd, figcaption { text-wrap: pretty; }
 }
 .home { display: block; color: var(--ink); line-height: 0; border-radius: 50%; }
 .links { display: flex; gap: 1.5rem; font-weight: 500; }
+.links a { padding-block: 0.5rem; margin-block: -0.5rem; } /* ~44px tap target, same layout */
 
 /* The mark: a detail-callout bubble, lettered in single strokes */
 .mark { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .mark .ring, .mark .bar { stroke-width: 3; }
 .mark .glyph { stroke-width: 3.4; }
-.home .mark { width: 2.75rem; height: 2.75rem; }
+.home .mark { width: 2.75rem; height: 2.75rem; transition: transform 160ms var(--ease-out); }
+.home:active .mark { transform: scale(0.97); }
 
 /* Drawn once on load, the way the bubble is drafted: ring, then bar, then letters */
 @media (prefers-reduced-motion: no-preference) {
   .mark-draw .ring, .mark-draw .bar, .mark-draw .glyph {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: draw var(--d) var(--ease-out) var(--delay) forwards;
+    /* gap > dash and offset past 1, so no round cap shows before a stroke starts */
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.05;
+    animation: draw var(--d) var(--ease-pen) var(--delay) forwards;
   }
-  .mark-draw .ring { --d: 900ms; --delay: 100ms; }
-  .mark-draw .bar { --d: 450ms; --delay: 550ms; }
-  .mark-draw .glyph { --d: 500ms; --delay: 800ms; }
-  .mark-draw .glyph + .glyph { --delay: 880ms; }
+  .mark-draw .ring { --d: 650ms; --delay: 80ms; }
+  .mark-draw .bar { --d: 300ms; --delay: 480ms; }
+  .mark-draw .glyph { --d: 360ms; --delay: 600ms; }
+  .mark-draw .glyph + .glyph { --delay: 660ms; }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
@@ -104,7 +116,7 @@ p, dd, figcaption { text-wrap: pretty; }
   display: flex; gap: 0.75rem; align-items: baseline;
   font-family: "Barlow Condensed", Barlow, sans-serif;
   font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase;
-  padding-bottom: 0.5rem; border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 0.5rem; border-bottom: var(--heavy) solid var(--ink);
   margin-bottom: 2rem;
 }
 .section-title span { color: var(--redline); font-variant-numeric: tabular-nums; }
@@ -117,7 +129,8 @@ section { margin-bottom: clamp(3.5rem, 10vw, 6rem); }
 figure { margin: 2rem 0; }
 figure img {
   display: block; width: 100%; height: auto;
-  border: 1px solid var(--rule); border-radius: 8px; background: var(--surface);
+  border-radius: 8px; background: var(--surface);
+  outline: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); outline-offset: -1px;
 }
 figcaption { margin-top: 0.625rem; font-size: 0.9375rem; color: var(--muted); max-width: 40rem; }
 
@@ -148,7 +161,7 @@ figcaption { margin-top: 0.625rem; font-size: 0.9375rem; color: var(--muted); ma
 /* Footer drawn as a sheet's title block */
 .title-block {
   display: grid; grid-template-columns: 1fr 1fr auto;
-  border: 1.5px solid var(--ink);
+  border: var(--heavy) solid var(--ink);
 }
 .title-block > div { padding: 0.5rem 0.75rem; border-right: 1px solid var(--ink); }
 .title-block > div:nth-child(3) { border-right: 0; }
