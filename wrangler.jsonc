@@ -3,5 +3,8 @@
   "name": "spencerarbour",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public" },
-  "routes": [{ "pattern": "spencerarbour.com", "custom_domain": true }]
+  "routes": [
+    { "pattern": "spencerarbour.com", "custom_domain": true },
+    { "pattern": "www.spencerarbour.com", "custom_domain": true }
+  ]
 }
