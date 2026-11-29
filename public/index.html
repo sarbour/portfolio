@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spencer Arbour</title>
+  <meta name="description" content="Software engineer building AI for construction. Former structural engineer. Creator of Leaderline.">
+  <meta property="og:title" content="Spencer Arbour">
+  <meta property="og:description" content="Software engineer building AI for construction. Former structural engineer. Creator of Leaderline.">
+  <meta property="og:image" content="https://spencerarbour.com/img/leaderline-model.jpg">
+  <meta property="og:url" content="https://spencerarbour.com/">
+  <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="intro">
+    <p class="label">Seattle, WA</p>
+    <h1>Spencer Arbour</h1>
+    <p class="lede">Software engineer building AI for construction. Before software I was a structural engineer and a construction office engineer, so I've spent years reading drawing sets. Now I build software that reads them too.</p>
+    <nav class="links" aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/spencer-arbour">LinkedIn</a>
+      <a href="https://github.com/sarbour">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="work">
+      <h2 id="work" class="section-title"><span>01</span> Work</h2>
+
+      <article class="project" aria-labelledby="leaderline">
+        <header class="project-head">
+          <img src="/img/leaderline-logo.svg" alt="" width="48" height="48">
+          <div>
+            <h3 id="leaderline">Leaderline</h3>
+            <p class="label">Personal project&nbsp;· 2026&nbsp;· <a href="https://leaderline.io">leaderline.io</a></p>
+          </div>
+        </header>
+
+        <p class="lede">A web app for construction drawing sets. Upload a PDF, and every page is filed as a sheet under its discipline, compared with the issue before it, and read into a 3D model of the building. The model comes from the drawing's own lines and words, with nothing modelled by hand.</p>
+
+        <figure class="wide">
+          <img src="/img/leaderline-model.jpg" width="1600" height="1000" alt="Leaderline's 3D view of a two-storey farmhouse, raised from its floor plans, with level lines labelled ROOF RIDGE +29'-2&quot;, ROOF EAVE +20'-0&quot;, 2ND FLOOR +10'-0&quot; and 1ST FLOOR +0'-0&quot;.">
+          <figcaption>The sample set raised into 3D. Walls come from the heaviest line weight on each plan, floor heights from the level marks on the sections, and the roof from its slope symbols.</figcaption>
+        </figure>
+
+        <dl class="features">
+          <div>
+            <dt>Sheets, filed</dt>
+            <dd>A set is split into sheets. Each sheet number is scored by where it sits in the title block and how large it's lettered, and the sheet is filed by its US National CAD Standard discipline. Progress streams to the browser as the worker goes.</dd>
+          </div>
+          <div>
+            <dt>What changed</dt>
+            <dd>A reissued sheet is compared with its earlier copy, both by where the ink is and word by word, so a view nudged a few inches between issues doesn't count as a change. A sheet reissued unchanged carries its markups forward.</dd>
+          </div>
+          <div>
+            <dt>Markups</dt>
+            <dd>Revision clouds, arrows, polylines and text, drawn the way Acrobat draws them. The viewer was tuned on an iPad Pro until pinch-zoom held a 17 ms median frame.</dd>
+          </div>
+          <div>
+            <dt>Every reading is checked</dt>
+            <dd>Each value is held against something read separately. Level marks are checked against the sheet's scale, dimensions against height differences, and stair risers against floor-to-floor heights. On the sample set the ridge and hips land within half an inch of the drawing.</dd>
+          </div>
+          <div>
+            <dt>Agents</dt>
+            <dd>Claude and ChatGPT can connect over MCP through read-only tools. They answer questions about a set as well as Datum, the in-app assistant, on a judged set of questions.</dd>
+          </div>
+        </dl>
+
+        <div class="pair">
+          <figure>
+            <img src="/img/leaderline-viewer.jpg" width="1600" height="1000" loading="lazy" alt="The sheet viewer in dark mode showing the farmhouse cover sheet, with the markup tool rail on the left.">
+            <figcaption>The viewer, with its markup tools.</figcaption>
+          </figure>
+          <figure>
+            <img src="/img/leaderline-changes.jpg" width="1600" height="1000" loading="lazy" alt="A foundation plan, version 2 of 2, with a red revision cloud carried over from the earlier issue.">
+            <figcaption>A revision cloud carried onto a reissued sheet.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="wide">
+          <img src="/img/leaderline-roof-report.jpg" width="1600" height="1000" loading="lazy" alt="The Roof report: planes by pitch with eave and top heights, edge lengths by type, and how far the computed hip and ridge land from the ones drawn.">
+          <figcaption>The roof report. Ridges and hips aren't read from the drawing; they come from where the planes meet, and how far they land from the drawn ones is shown as a check.</figcaption>
+        </figure>
+
+        <p class="stack"><span class="label">Built with</span> React, TypeScript, PDF.js and three.js&nbsp;· NestJS, a BullMQ worker, PostgreSQL&nbsp;· S3-compatible storage&nbsp;· OIDC sign-in&nbsp;· Render</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="experience">
+      <h2 id="experience" class="section-title"><span>02</span> Experience</h2>
+      <ol class="roles">
+        <li>
+          <div class="role-head"><h3>AI Engineer, Klutch AI</h3><span class="label">2024 – now</span></div>
+          <p>A residential construction management platform. I built the cloud-agent development platform: each coding agent gets its own VM and a Postgres clone made in 0.3 s. Within eight weeks, agents went from 0.1% to 57% of the team's committed code. I lead the Financials module, from estimate to AIA draw, and work on the production agent platform: 155 tools, human-in-the-loop writes, an MCP server and a nightly eval canary.</p>
+        </li>
+        <li>
+          <div class="role-head"><h3>Structural Engineer, KPFF Consulting Engineers</h3><span class="label">2021 – 2022</span></div>
+          <p>Structural design for a $100M ski resort and parts of high-rise projects.</p>
+        </li>
+        <li>
+          <div class="role-head"><h3>Project Engineer, PCS Structural Solutions</h3><span class="label">2018 – 2021</span></div>
+          <p>Steel, timber and concrete buildings, mostly schools and civic work, including a $200M design-build school campus.</p>
+        </li>
+        <li>
+          <div class="role-head"><h3>Office Engineer, Clark Construction</h3><span class="label">2016 – 2017</span></div>
+          <p>Pay applications, change orders and RFIs on a $42M design-build building at Washington State University.</p>
+        </li>
+      </ol>
+      <p class="credentials"><span class="label">Education</span> M.C.S., University of Illinois Urbana-Champaign&nbsp;· B.S. Civil Engineering, Washington State University</p>
+      <p class="credentials"><span class="label">Credentials</span> Passed the PE exam (NCEES)&nbsp;· Washington EIT&nbsp;· Associate DBIA</p>
+    </section>
+  </main>
+
+  <footer class="title-block">
+    <div><span class="label">Drawn by</span>Spencer Arbour</div>
+    <div><span class="label">Sheet title</span>Portfolio</div>
+    <div><span class="label">Sheet no.</span><strong>A0.1</strong></div>
+    <p class="credit">Drawings shown are <a href="https://freefarmhouse.com">American Farmhouse</a> by Jay Osborne, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, and a synthetic test set.</p>
+  </footer>
+</body>
+</html>
