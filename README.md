@@ -61,7 +61,7 @@ To add a project to the page, copy the `<article class="project">` block in `pub
 
 - `datum-*`: Datum answers "What size is the front door?" and its citation opens the door schedule on sheet A4.3 (about 20 s).
 - `walkthrough-*`: the library as thumbnails and as a list, a sheet pinched in and panned, a callout followed to its detail and back, and another sheet found with ⌘K (about 28 s).
-- `phone-*`: the same app on a phone, by touch, with a dot for each finger (about 25 s, portrait).
+- `phone-*`: Leaderline in Safari on an iPhone 17 Pro simulator, against leaderline.io, in a plain iPhone body with a dot for each finger (about 28 s, portrait).
 
 The page loads each only when it's near the screen, and shows the poster instead for anyone with reduced motion turned on.
 
@@ -74,9 +74,19 @@ python3 $REPO/docs/videos/edit.py nav-light
 sh $REPO/docs/videos/encode.sh nav-light $REPO/public/video/walkthrough-light
 ```
 
-For the others, record with `record-phone.mjs light` (giving `phone-light`) or `record-datum.mjs light "What size is the front door?"` (giving `datum-light`), then edit and encode the same way. Repeat each for `dark`.
+For the Datum loop, record with `record-datum.mjs light "What size is the front door?"` (giving `datum-light`), then edit and encode the same way. Repeat each for `dark`.
 
-`capture.mjs` signs in, draws an eased pointer and shortcut keycaps (or, on a phone, sends real touches and draws a dot for each finger), and saves 3x frames from the DevTools screencast with the time of each step. `edit.py` cuts a take to length, eases a camera onto what matters, dissolves the end into the first frame and saves the poster. `encode.sh` codes both ends of the loop alike so it loops without a jump. Datum words its answer differently each run, so check a take's answer against sheet A4.3 before using it.
+The iPhone loop is recorded from the simulator, not a browser. Boot an iPhone 17 Pro, set its status bar to 9:41 (`xcrun simctl status_bar <udid> override --time 9:41 ...`), sign in to leaderline.io in Safari and open the American Farmhouse project at the top of its library. Then, with `axe` (the touch tool XcodeBuildMCP ships) on `PATH` or in `AXE`:
+
+```bash
+python3 $REPO/docs/videos/record-ios.py <udid> ios-light
+python3 $REPO/docs/videos/edit-ios.py ios-light
+sh $REPO/docs/videos/encode.sh ios-light $REPO/public/video/phone-light
+```
+
+`record-ios.py` records the screen with `simctl io recordVideo` and logs every touch it sends. axe has one finger, so the script stops at the pinch and prints its path: send it as a two-finger touch path from the iOS Simulator tool, then `touch ios-light/go`. iOS records no touches of its own, and Device Hub has no setting to show them, so `edit-ios.py` draws a dot for each finger from the log (it finds the pinch in the video), puts the screen in a black iPhone body and trims the waits.
+
+`capture.mjs` signs in, draws an eased pointer and shortcut keycaps, and saves 3x frames from the DevTools screencast with the time of each step. `edit.py` cuts a take to length, eases a camera onto what matters, dissolves the end into the first frame and saves the poster. `encode.sh` codes both ends of the loop alike so it loops without a jump. Datum words its answer differently each run, so check a take's answer against sheet A4.3 before using it.
 
 ## Commits and pull requests
 
