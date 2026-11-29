@@ -142,22 +142,28 @@
           </div>
         </dl>
 
-        <div class="pair">
-          <figure>
+        <figure class="loop">
+          <div class="loop-frame">
             <picture>
-            <source srcset="/img/leaderline-viewer-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="/img/leaderline-viewer.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The sheet viewer showing the farmhouse cover sheet, with the markup tool rail on the left.">
-          </picture>
-            <figcaption>The viewer, with its markup tools.</figcaption>
-          </figure>
-          <figure>
-            <picture>
+              <source srcset="/video/walkthrough-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="/video/walkthrough-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Leaderline's sheet viewer zoomed to 240% on the kitchen of the 1st floor plan, with the markup tools down the left.">
+            </picture>
+            <video autoplay muted loop playsinline preload="none" width="1600" height="1000" aria-hidden="true">
+              <source data-src="/video/walkthrough-dark.webm" type="video/webm" media="(prefers-color-scheme: dark)">
+              <source data-src="/video/walkthrough-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
+              <source data-src="/video/walkthrough-light.webm" type="video/webm">
+              <source data-src="/video/walkthrough-light.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>Getting around: the library as thumbnails and as a list, a sheet pinched in and panned, and another found by its number with ⌘K.</figcaption>
+        </figure>
+        <figure>
+          <picture>
             <source srcset="/img/leaderline-changes-dark.webp" media="(prefers-color-scheme: dark)">
             <img src="/img/leaderline-changes.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="A first floor plan, version 2 of 2, with the Changes view on: a new partition and two title block entries are boxed, and a banner says one area of the drawing and the title block changed since the Permit Set.">
           </picture>
-            <figcaption>What changed since the last issue, boxed on the sheet.</figcaption>
-          </figure>
-        </div>
+          <figcaption>What changed since the last issue, boxed on the sheet.</figcaption>
+        </figure>
 
         <p class="stack"><span class="label">Built with</span> React, TypeScript, PDF.js and three.js&nbsp;· NestJS, a BullMQ worker, PostgreSQL + pgvector&nbsp;· Claude API, MCP&nbsp;· S3-compatible storage&nbsp;· OIDC sign-in&nbsp;· Render</p>
       </article>
@@ -210,20 +216,23 @@
     <p class="credit">Drawings shown are <a href="https://freefarmhouse.com">American Farmhouse</a> by Jay Osborne, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, and a synthetic test set.</p>
   </footer>
   <script>
-    // The Datum loop loads only when it's near the screen, and not at all with reduced motion: the poster stays.
+    // The loops load only when they're near the screen, and not at all with reduced motion: the posters stay.
     (() => {
-      const video = document.querySelector('.loop video');
+      const videos = document.querySelectorAll('.loop video');
       const still = matchMedia('(prefers-reduced-motion: reduce)');
-      if (!video || still.matches) return;
-      still.addEventListener('change', (e) => e.matches && video.pause());
+      if (!videos.length || still.matches) return;
+      still.addEventListener('change', (e) => e.matches && videos.forEach((v) => v.pause()));
       // A source's media query is read when the video loads, so load again when the theme changes.
-      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => video.currentSrc && video.load());
-      new IntersectionObserver(([entry], observer) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        for (const source of video.querySelectorAll('source')) source.src = source.dataset.src;
-        video.load();
-      }, { rootMargin: '600px 0px' }).observe(video);
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => videos.forEach((v) => v.currentSrc && v.load()));
+      const observer = new IntersectionObserver((entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          for (const source of target.querySelectorAll('source')) source.src = source.dataset.src;
+          target.load();
+        }
+      }, { rootMargin: '600px 0px' });
+      videos.forEach((v) => observer.observe(v));
     })();
   </script>
 </body>
