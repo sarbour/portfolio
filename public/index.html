@@ -76,7 +76,7 @@
           </div>
         </header>
 
-        <p class="lede">A web app for construction drawing sets. Upload a PDF, and every page is filed as a sheet under its discipline, compared with the issue before it, and read into a 3D model of the building. The model comes from the drawing's own lines and words, with nothing modeled by hand. Datum, its assistant, answers questions about the set with each fact cited to its place on a sheet.</p>
+        <p class="lede">Leaderline turns a construction drawing set into something you can search, follow and ask. Upload the PDF and it does the filing: every page becomes a sheet under its discipline, is checked against the issue before it, and is raised into a 3D model of the building, all from the drawing's own lines and words. Datum, its assistant, answers questions about the set and shows the exact spot on the sheet where each answer is written.</p>
 
         <div class="works-with">
           <p class="label">Works with</p>
@@ -93,17 +93,32 @@
             <source srcset="/img/leaderline-model-dark.webp" media="(prefers-color-scheme: dark)">
             <img src="/img/leaderline-model.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt="Leaderline's 3D view of a two-story farmhouse, raised from its floor plans, with level lines labeled ROOF RIDGE +29'-2&quot;, ROOF EAVE +20'-0&quot;, 2ND FLOOR +10'-0&quot; and 1ST FLOOR +0'-0&quot;.">
           </picture>
-          <figcaption>The sample set raised into 3D. Walls come from the heaviest line weight on each plan, floor heights from the level marks on the sections, and the roof from its slope symbols.</figcaption>
+          <figcaption>The sample set in 3D, with nothing modeled by hand: walls from the heaviest lines on each plan, floor heights from the level marks on the sections, and the roof from its slope symbols.</figcaption>
         </figure>
 
         <section class="agents" aria-labelledby="datum">
           <h4 id="datum" class="subhead">Datum: ask the drawings a question</h4>
-          <p>Datum is Leaderline's built-in AI assistant. Ask it what a builder would ask, like “Which window goes in Room 201?” or “How many doors are on the second floor?”, and it answers from the drawings themselves. Every fact links to the exact spot on the sheet where it's written, so it can be checked in one tap. When the drawings don't say, Datum says so instead of guessing.</p>
+          <p>Datum is Leaderline's built-in AI assistant. Ask what a builder would ask, like “What size is the front door?” or “How many doors are on the second floor?”, and it answers from the drawings themselves. Every fact links to the spot on the sheet where it's written, so checking it takes one tap. When the drawings don't say, Datum says so instead of guessing.</p>
+          <figure class="loop">
+            <div class="loop-frame">
+              <picture>
+                <source srcset="/video/datum-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="/video/datum-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Datum's answer to “What size is the front door?”: the front door is door type A, 36&quot; × 84&quot;, with a citation to the door schedule on sheet A4.3.">
+              </picture>
+              <video autoplay muted loop playsinline preload="none" width="1600" height="1000" aria-hidden="true">
+                <source data-src="/video/datum-dark.webm" type="video/webm" media="(prefers-color-scheme: dark)">
+                <source data-src="/video/datum-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
+                <source data-src="/video/datum-light.webm" type="video/webm">
+                <source data-src="/video/datum-light.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption>Ask in plain words and get the answer with its source. One tap on the citation opens the door schedule at the right row.</figcaption>
+          </figure>
           <h4 class="subhead">Use it from Claude or ChatGPT</h4>
-          <p>Leaderline also plugs into Claude and ChatGPT through MCP, the standard way AI assistants connect to other apps. Someone can ask their own assistant about a project, have it draft an RFI (a formal question to the architect) or count the doors and windows, and see the cited spot on the drawing right in the chat. Assistants only see the projects that person can open, and they can't change anything unless the person allows it.</p>
+          <p>Leaderline also plugs into Claude and ChatGPT through MCP, the standard way AI assistants connect to other apps. Ask your own assistant about a project, have it draft an RFI (a formal question to the architect) or count the doors and windows, and see the cited spot on the drawing right in the chat. Assistants only see the projects a person can open, and they can't change anything unless that person allows it.</p>
           <figure>
             <img src="/img/leaderline-mcp-place.webp" width="772" height="408" loading="lazy" decoding="async" alt="An assistant's chat showing a Leaderline view of sheet A1.2, 1st Floor Plan, zoomed to the word KITCHEN boxed in red, with an Open in Leaderline button.">
-            <figcaption>An answer's source, shown on the drawing inside an AI assistant's chat.</figcaption>
+            <figcaption>The source of an answer, shown on the drawing inside the assistant's chat.</figcaption>
           </figure>
           <p class="proof"><span class="label">How well it works</span> On 41 test questions with known answers, Datum got 97% of the facts right, and Claude connected through MCP did about as well. On 15 questions about a 329-page commercial drawing set it had never seen, Claude got every answer right.</p>
         </section>
@@ -111,38 +126,60 @@
         <dl class="features">
           <div>
             <dt>Sheets, filed</dt>
-            <dd>A set is split into sheets. Each sheet number is scored by where it sits in the title block and how large it's lettered, and the sheet is filed by its US National CAD Standard discipline. Progress streams to the browser as the worker goes.</dd>
+            <dd>Drop in a PDF and it sorts itself. Every page becomes a sheet, numbered from its title block by where the number sits and how large it's lettered, and filed under its US National CAD Standard discipline. Progress shows live while it reads.</dd>
           </div>
           <div>
             <dt>What changed</dt>
-            <dd>A reissued sheet is compared with its earlier copy, both by where the ink is and word by word, so a view nudged a few inches between issues doesn't count as a change. A sheet reissued unchanged carries its markups forward.</dd>
+            <dd>When a sheet is reissued, Leaderline shows what actually changed. It compares the two copies by where the ink is and word by word, so a view nudged a few inches doesn't count as a change, and a sheet reissued unchanged keeps its markups.</dd>
           </div>
           <div>
             <dt>Markups</dt>
-            <dd>Revision clouds, arrows, polylines and text, drawn the way Acrobat draws them. The viewer was tuned on an iPad Pro until pinch-zoom held a 17 ms median frame.</dd>
+            <dd>Mark up a sheet the way you would in Acrobat: revision clouds, arrows, polylines and text. The viewer was tuned on an iPad Pro until pinch-zoom held a 17 ms median frame, so it stays smooth.</dd>
           </div>
           <div>
             <dt>Every reading is checked</dt>
-            <dd>Each value is held against something read separately. Level marks are checked against the sheet's scale, dimensions against height differences, and stair risers against floor-to-floor heights.</dd>
+            <dd>Numbers read off the drawings are checked against each other before they're used: level marks against the sheet's scale, dimensions against height differences, and stair risers against floor-to-floor heights.</dd>
           </div>
         </dl>
 
-        <div class="pair">
-          <figure>
-            <picture>
-            <source srcset="/img/leaderline-viewer-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="/img/leaderline-viewer.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The sheet viewer showing the farmhouse cover sheet, with the markup tool rail on the left.">
-          </picture>
-            <figcaption>The viewer, with its markup tools.</figcaption>
-          </figure>
-          <figure>
-            <picture>
+        <figure class="devices">
+          <div class="loop">
+            <div class="loop-frame">
+              <picture>
+                <source srcset="/video/walkthrough-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="/video/walkthrough-light.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Leaderline's sheet viewer zoomed to 240% on the kitchen of the 1st floor plan, with the markup tools down the left.">
+              </picture>
+              <video autoplay muted loop playsinline preload="none" width="1600" height="1000" aria-hidden="true">
+                <source data-src="/video/walkthrough-dark.webm" type="video/webm" media="(prefers-color-scheme: dark)">
+                <source data-src="/video/walkthrough-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
+                <source data-src="/video/walkthrough-light.webm" type="video/webm">
+                <source data-src="/video/walkthrough-light.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="loop phone">
+            <div class="loop-frame">
+              <picture>
+                <source srcset="/video/phone-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="/video/phone-light.webp" width="720" height="1504" loading="lazy" decoding="async" alt="Leaderline in Safari on an iPhone: the 1st floor plan opened up at the kitchen, the drawing running under the status bar and Safari's toolbar, with the markup tools along the bottom.">
+              </picture>
+              <video autoplay muted loop playsinline preload="none" width="720" height="1504" aria-hidden="true">
+                <source data-src="/video/phone-dark.webm" type="video/webm" media="(prefers-color-scheme: dark)">
+                <source data-src="/video/phone-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
+                <source data-src="/video/phone-light.webm" type="video/webm">
+                <source data-src="/video/phone-light.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption>Everything is a click or two away. Switch the library between thumbnails and a list, pinch into any sheet, follow a callout straight to the detail it points to and back, or jump to any sheet by typing its number with ⌘K. On a phone the same app has a layout of its own, built for touch rather than shrunk to fit, so a sheet can be checked on site as easily as at a desk.</figcaption>
+        </figure>
+        <figure>
+          <picture>
             <source srcset="/img/leaderline-changes-dark.webp" media="(prefers-color-scheme: dark)">
             <img src="/img/leaderline-changes.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="A first floor plan, version 2 of 2, with the Changes view on: a new partition and two title block entries are boxed, and a banner says one area of the drawing and the title block changed since the Permit Set.">
           </picture>
-            <figcaption>What changed since the last issue, boxed on the sheet.</figcaption>
-          </figure>
-        </div>
+          <figcaption>A reissued sheet shows what changed since the last issue, boxed right on the drawing.</figcaption>
+        </figure>
 
         <p class="stack"><span class="label">Built with</span> React, TypeScript, PDF.js and three.js&nbsp;· NestJS, a BullMQ worker, PostgreSQL + pgvector&nbsp;· Claude API, MCP&nbsp;· S3-compatible storage&nbsp;· OIDC sign-in&nbsp;· Render</p>
       </article>
@@ -194,5 +231,25 @@
     <div><span class="label">Sheet no.</span><strong>A0.1</strong></div>
     <p class="credit">Drawings shown are <a href="https://freefarmhouse.com">American Farmhouse</a> by Jay Osborne, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, and a synthetic test set.</p>
   </footer>
+  <script>
+    // The loops load only when they're near the screen, and not at all with reduced motion: the posters stay.
+    (() => {
+      const videos = document.querySelectorAll('.loop video');
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!videos.length || still.matches) return;
+      still.addEventListener('change', (e) => e.matches && videos.forEach((v) => v.pause()));
+      // A source's media query is read when the video loads, so load again when the theme changes.
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => videos.forEach((v) => v.currentSrc && v.load()));
+      const observer = new IntersectionObserver((entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          for (const source of target.querySelectorAll('source')) source.src = source.dataset.src;
+          target.load();
+        }
+      }, { rootMargin: '600px 0px' });
+      videos.forEach((v) => observer.observe(v));
+    })();
+  </script>
 </body>
 </html>

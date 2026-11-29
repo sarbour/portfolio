@@ -26,9 +26,10 @@ public/            everything that's served
   styles.css       all of the styling
   fonts/           Barlow, latin subset
   img/             Leaderline screenshots, light and dark versions
+  video/           the Datum, walkthrough and phone loops, light and dark: MP4, WebM and a WebP poster each
   og.png           the card shown when the link is shared
   resume.pdf       the résumé the page links to
-docs/              README images, the share card's source, the five-second test (not deployed)
+docs/              README images, the share card's and the videos' sources, the five-second test (not deployed)
 wrangler.jsonc     Cloudflare Workers config: serves public/ at spencerarbour.com
 ```
 
@@ -53,6 +54,39 @@ To add a project to the page, copy the `<article class="project">` block in `pub
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot=public/og.png "file://$PWD/docs/og.html"
 ```
+
+## Videos
+
+`public/video/` holds three silent loops of Leaderline with the American Farmhouse sample set, light and dark, each as MP4, WebM and a WebP poster:
+
+- `datum-*`: Datum answers "What size is the front door?" and its citation opens the door schedule on sheet A4.3 (about 20 s).
+- `walkthrough-*`: the library as thumbnails and as a list, a sheet pinched in and panned, a callout followed to its detail and back, and another sheet found with ⌘K (about 28 s).
+- `phone-*`: Leaderline in Safari on an iPhone 17 Pro simulator, against leaderline.io, in a plain iPhone body with a dot for each finger (about 28 s, portrait).
+
+The page loads each only when it's near the screen, and shows the poster instead for anyone with reduced motion turned on.
+
+They're real runs, not mock-ups. To make one again, start Leaderline on the stand-in sign-in (its `run-leaderline` skill says how; Datum also needs `ANTHROPIC_API_KEY`). Then, from the repository root, work in a scratch folder, since each take is several hundred MB:
+
+```bash
+REPO=$PWD && cd "$(mktemp -d)"
+LEADERLINE=~/Dev/plans node $REPO/docs/videos/record-nav.mjs light
+python3 $REPO/docs/videos/edit.py nav-light
+sh $REPO/docs/videos/encode.sh nav-light $REPO/public/video/walkthrough-light
+```
+
+For the Datum loop, record with `record-datum.mjs light "What size is the front door?"` (giving `datum-light`), then edit and encode the same way. Repeat each for `dark`.
+
+The iPhone loop is recorded from the simulator, not a browser. Boot an iPhone 17 Pro, set its status bar to 9:41 (`xcrun simctl status_bar <udid> override --time 9:41 ...`), sign in to leaderline.io in Safari and open the American Farmhouse project at the top of its library. Then, with `axe` (the touch tool XcodeBuildMCP ships) on `PATH` or in `AXE`:
+
+```bash
+python3 $REPO/docs/videos/record-ios.py <udid> ios-light
+python3 $REPO/docs/videos/edit-ios.py ios-light
+sh $REPO/docs/videos/encode.sh ios-light $REPO/public/video/phone-light
+```
+
+`record-ios.py` records the screen with `simctl io recordVideo` and logs every touch it sends. axe has one finger, so the script stops at the pinch and prints its path: send it as a two-finger touch path from the iOS Simulator tool, then `touch ios-light/go`. iOS records no touches of its own, and Device Hub has no setting to show them, so `edit-ios.py` draws a dot for each finger from the log (it finds the pinch in the video), puts the screen in a black iPhone body and trims the waits.
+
+`capture.mjs` signs in, draws an eased pointer and shortcut keycaps, and saves 3x frames from the DevTools screencast with the time of each step. `edit.py` cuts a take to length, eases a camera onto what matters, dissolves the end into the first frame and saves the poster. `encode.sh` codes both ends of the loop alike so it loops without a jump. Datum words its answer differently each run, so check a take's answer against sheet A4.3 before using it.
 
 ## Commits and pull requests
 

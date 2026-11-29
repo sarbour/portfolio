@@ -153,9 +153,6 @@ figure img {
 }
 figcaption { margin-top: 0.625rem; font-size: 0.9375rem; color: var(--muted); max-width: 40rem; }
 
-.pair { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-.pair figure { margin: 0; }
-
 .features { margin: 2.5rem 0; border-bottom: 1px solid var(--rule); }
 .features div { display: grid; grid-template-columns: 12rem 1fr; gap: 0.25rem 2rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
 .features dt { font-weight: 600; }
@@ -175,6 +172,24 @@ figcaption { margin-top: 0.625rem; font-size: 0.9375rem; color: var(--muted); ma
 .subhead { font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 0.75rem; }
 .agents > p + .subhead { margin-top: 2rem; }
 .agents figure { max-width: 40rem; }
+/* A loop plays over its poster, which shows until the first frame and stays for reduced motion */
+.loop-frame { position: relative; }
+.loop-frame video {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  border-radius: 8px;
+  outline: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); outline-offset: -1px;
+}
+/* The desktop and phone loops as one pair, the same height side by side: the columns follow
+   their aspect ratios (16:10 and 720:1504). On a phone they stack, the phone at a phone's width. */
+.devices { display: grid; grid-template-columns: minmax(0, 3.34fr) minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
+.devices figcaption { grid-column: 1 / -1; }
+/* The phone loop draws its own iPhone body: no frame of ours, and its corners clipped to the body's curve */
+.phone .loop-frame img, .phone .loop-frame video { border-radius: 18% / 8.6%; outline: 0; background: none; }
+@media (max-width: 40rem) {
+  .devices { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .devices .phone { width: 13rem; justify-self: center; }
+  .devices figcaption { margin-top: 0; }
+}
 .proof { color: var(--muted); max-width: 40rem; margin-bottom: 0; }
 .proof .label { display: block; margin-bottom: 0.125rem; }
 
