@@ -46,6 +46,20 @@ Every push to `main` deploys to Cloudflare Workers through [`.github/workflows/d
 
 To add a project to the page, copy the `<article class="project">` block in `public/index.html`.
 
+## Commits and pull requests
+
+Commit titles are `prefix: description`, in lower case. Full list of prefixes:
+
+- `feat`: a new part of the page
+- `fix`: something that was broken
+- `content`: words, images or the résumé
+- `style`: how something looks, with no change to what it says
+- `docs`: this README and `docs/`
+- `ci`: the deploy workflow
+- `chore`: configuration and housekeeping
+
+Pull requests fill in [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
+
 ## Measure
 
 The page has one job: get a hiring manager to open the résumé or send an email. Three things show whether it does.
