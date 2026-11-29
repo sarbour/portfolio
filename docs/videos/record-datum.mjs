@@ -2,11 +2,11 @@
 // so Leaderline needs ANTHROPIC_API_KEY. With Leaderline on the stand-in sign-in (npm run dev:standin):
 //   node record-datum.mjs <light|dark> "<question>"     writes ./datum-<scheme>/
 import { writeFileSync } from 'node:fs';
-import { open } from './capture.mjs';
+import { open, REST } from './capture.mjs';
 
 const scheme = process.argv[2] || 'light';
 const question = process.argv[3] || 'What size is the front door?';
-const { page, dir, boxes, mark, box, press, start, finish } = await open('datum', scheme);
+const { page, dir, boxes, mark, box, point, press, start, finish } = await open('datum', scheme);
 await start();
 await page.waitForTimeout(1200);
 
@@ -71,7 +71,7 @@ await page.waitForTimeout(900);
 mark('putAway');
 await press(page.getByRole('button', { name: 'Put the conversation away' }), 650);
 await page.waitForTimeout(500);
-await page.evaluate(() => window.__cur.move(1150, 700, 900));
+await point(1150, 700, 900);
 mark('sheetClear');
 await page.waitForTimeout(3600);
 mark('sheetHeld');
@@ -82,7 +82,7 @@ const back = page.getByRole('button', { name: 'Back to Leaderline' });
 await press(back, 900);
 mark('backClicked');
 await page.getByRole('heading', { name: 'All Sheets' }).waitFor();
-await page.evaluate(() => window.__cur.move(900, 560, 900));
+await point(...REST, 900);
 await page.waitForTimeout(2200);
 mark('libraryAgain');
 const grow = await page.evaluate(() => window.__grow || []);

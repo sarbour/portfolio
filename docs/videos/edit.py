@@ -1,6 +1,6 @@
-"""Cuts one take (record-datum.mjs or record-nav.mjs output) into a loop: speed-ramped segments, an
+"""Cuts one take (record-datum.mjs, record-nav.mjs or record-phone.mjs output) into a loop: speed-ramped segments, an
 eased camera that crops the 3x frames, and a dissolve from the last frames into the first so the loop
-has no seam. Writes lossless master.mkv (1600x1000, 30 fps), poster.webp and timeline.json into the
+has no seam. Writes lossless master.mkv (1600x1000, or 720 wide for a phone; 30 fps), poster.webp and timeline.json into the
 take folder. Usage: python3 edit.py datum-light [--preview]"""
 import json, math, subprocess, sys
 from PIL import Image
@@ -12,7 +12,9 @@ M = {k: v - d['marks']['start'] for k, v in d['marks'].items()}
 B = d['boxes']
 frames = [(f['t'] - d['marks']['start'], f['file']) for f in d['frames']]
 VW, VH, DPR = d['view']['width'], d['view']['height'], d['dpr']
-OW, OH, FPS = 1600, 1000, 30
+# Landscape at 1600x1000; a phone's portrait at 720 wide, about 1.85x its CSS size.
+OW, OH = (1600, 1000) if VW >= VH else (720, round(720 * VH / VW / 2) * 2)
+FPS = 30
 ASPECT = OH / OW
 FULL = (VW / 2, VH / 2, VW)  # camera rects are (cx, cy, w) in CSS px
 
@@ -85,17 +87,20 @@ def highlight_box():
 def nav():
     """A walk round the app, at real speed and full frame."""
     seg = [
-        (0.05, M['toList'], 0.9),                          # the library, as thumbnails
-        (M['toList'], M['list'] + 1.2, None),              # to the List layout
-        (M['list'] + 1.2, M['thumbs'] + 0.5, None),        # and back
-        (M['thumbs'] + 0.5, M['sheetShown'] + 0.4, None),  # open the 1st floor plan
-        (M['sheetShown'] + 0.4, M['zoom'], None),          # to the kitchen
-        (M['zoom'], M['zoomed'] + 0.3, None),              # pinch in
-        (M['zoomed'] + 0.3, M['panned'] + 0.4, None),      # pan
-        (M['panned'] + 0.4, M['typed'] + 0.7, None),       # Command-K, A3.0
-        (M['typed'] + 0.7, M['sectionShown'] + 1.2, None), # Enter: the section opens
-        (M['sectionShown'] + 1.2, M['library'] + 0.2, None),  # back to the library
-        (M['library'] + 0.2, M['libraryAgain'] - 0.3, 1.6),   # settle
+        (0.05, M['toList'], 0.9),                            # the library, as thumbnails
+        (M['toList'], M['list'] + 1.0, None),                # to the List layout
+        (M['list'] + 1.0, M['thumbs'] + 0.4, None),          # and back
+        (M['thumbs'] + 0.4, M['sheetShown'] + 0.4, 2.2),     # open the 1st floor plan; its load sped up
+        (M['sheetShown'] + 0.4, M['zoom'], None),            # to the kitchen
+        (M['zoom'], M['zoomed'] + 0.3, None),                # pinch in
+        (M['zoomed'] + 0.3, M['panned'] + 0.3, None),        # pan to the stair's note
+        (M['panned'] + 0.3, M['hover'] + 0.1, None),         # onto the callout: where it goes is named
+        (M['hover'] + 0.1, M['detailShown'] + 1.4, None),    # A1.7 opens at detail 3
+        (M['detailShown'] + 1.4, M['backOnPlan'] + 0.6, None),  # back to the plan
+        (M['backOnPlan'] + 0.6, M['typed'] + 0.7, None),     # Command-K, A3.0
+        (M['typed'] + 0.7, M['sectionShown'] + 1.0, None),   # Enter: the section opens
+        (M['sectionShown'] + 1.0, M['library'] + 0.2, None), # back to the library
+        (M['library'] + 0.2, M['libraryAgain'] - 0.3, 1.8),  # settle
     ]
     # Full frame throughout: the app's own zoom and pan are the moves.
     def keys(O, total):
@@ -104,7 +109,27 @@ def nav():
     return seg, keys, lambda O: O[6] + 0.1
 
 
-SEG, keys_for, poster_at = {'datum': datum, 'nav': nav}[d.get('kind', 'datum')]()
+def phone():
+    """The app on a phone, by touch, at real speed and full frame; the waits cut."""
+    seg = [
+        (0.05, M['scroll'], 1.0),                              # the library, two sheets to a row
+        (M['scroll'], M['toSheet'], None),                     # a thumb's scroll
+        (M['toSheet'], M['sheetShown'] + 0.5, None),           # tap the 1st floor plan
+        (M['sheetShown'] + 0.5, M['pinch'], 0.4),              # (a wait, cut short)
+        (M['pinch'], M['pinched'] + 0.4, None),                # two fingers open it
+        (M['pinched'] + 0.4, M['panned'] + 0.4, None),         # one pans to the stair's note
+        (M['panned'] + 0.4, M['detailShown'] + 1.3, None),     # tap the callout: A1.7 at detail 3
+        (M['detailShown'] + 1.3, M['backOnPlan'] + 0.6, None), # back to the plan
+        (M['backOnPlan'] + 0.6, M['list'] + 0.5, None),        # tap the sheet's title: the list of sheets
+        (M['list'] + 0.5, M['sectionShown'] + 1.1, 4.6),       # scroll it and pick the section
+        (M['sectionShown'] + 1.1, M['library'] + 0.3, None),   # back to the library
+        (M['library'] + 0.3, M['libraryAgain'] - 0.3, None),   # up to the top, and settle
+    ]
+    # The poster: the plan opened up, the phone's tools round it.
+    return seg, (lambda O, total: [(0, FULL), (total, FULL)]), lambda O: O[5]
+
+
+SEG, keys_for, poster_at = {'datum': datum, 'nav': nav, 'phone': phone}[d.get('kind', 'datum')]()
 O = [0.0]
 for a, b, dur in SEG:
     O.append(O[-1] + (dur if dur else b - a))
@@ -161,9 +186,11 @@ json.dump({'segments_out': O, 'total': TOTAL, 'frames': n, 'poster_at': poster_a
 print(f'total {TOTAL:.2f}s, {n} frames; out cuts', [round(o, 2) for o in O])
 if preview:
     times = [O[i] + (O[i + 1] - O[i]) * 0.7 for i in range(len(SEG))] + [TOTAL - 0.02]
-    sheet = Image.new('RGB', (800 * 3, 500 * math.ceil(len(times) / 3)))
+    tw = 800 if OW > OH else 300
+    th = round(tw * OH / OW)
+    sheet = Image.new('RGB', (tw * 3, th * math.ceil(len(times) / 3)))
     for i, t in enumerate(times):
-        sheet.paste(render(t).resize((800, 500)), ((i % 3) * 800, (i // 3) * 500))
+        sheet.paste(render(t).resize((tw, th)), ((i % 3) * tw, (i // 3) * th))
     sheet.save(f'{take}/preview.png'); sys.exit()
 
 render(poster_at(O)).save(f'{take}/poster.webp', quality=80, method=6)

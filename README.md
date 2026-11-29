@@ -26,7 +26,7 @@ public/            everything that's served
   styles.css       all of the styling
   fonts/           Barlow, latin subset
   img/             Leaderline screenshots, light and dark versions
-  video/           the Datum and walkthrough loops, light and dark: MP4, WebM and a WebP poster each
+  video/           the Datum, walkthrough and phone loops, light and dark: MP4, WebM and a WebP poster each
   og.png           the card shown when the link is shared
   resume.pdf       the résumé the page links to
 docs/              README images, the share card's and the videos' sources, the five-second test (not deployed)
@@ -57,10 +57,11 @@ To add a project to the page, copy the `<article class="project">` block in `pub
 
 ## Videos
 
-`public/video/` holds two silent loops of Leaderline with the American Farmhouse sample set, light and dark, each as MP4, WebM and a WebP poster:
+`public/video/` holds three silent loops of Leaderline with the American Farmhouse sample set, light and dark, each as MP4, WebM and a WebP poster:
 
 - `datum-*`: Datum answers "What size is the front door?" and its citation opens the door schedule on sheet A4.3 (about 20 s).
-- `walkthrough-*`: the library as thumbnails and as a list, a sheet pinched in and panned, and another found with ⌘K (about 20 s).
+- `walkthrough-*`: the library as thumbnails and as a list, a sheet pinched in and panned, a callout followed to its detail and back, and another sheet found with ⌘K (about 28 s).
+- `phone-*`: the same app on a phone, by touch, with a dot for each finger (about 25 s, portrait).
 
 The page loads each only when it's near the screen, and shows the poster instead for anyone with reduced motion turned on.
 
@@ -73,9 +74,9 @@ python3 $REPO/docs/videos/edit.py nav-light
 sh $REPO/docs/videos/encode.sh nav-light $REPO/public/video/walkthrough-light
 ```
 
-For the Datum loop, record with `record-datum.mjs light "What size is the front door?"`, then edit and encode `datum-light` the same way. Repeat each for `dark`.
+For the others, record with `record-phone.mjs light` (giving `phone-light`) or `record-datum.mjs light "What size is the front door?"` (giving `datum-light`), then edit and encode the same way. Repeat each for `dark`.
 
-`capture.mjs` signs in, draws an eased pointer and shortcut keycaps, and saves 3x frames from the DevTools screencast with the time of each step. `edit.py` cuts a take to length, eases a camera onto what matters, dissolves the end into the first frame and saves the poster. `encode.sh` codes both ends of the loop alike so it loops without a jump. Datum words its answer differently each run, so check a take's answer against sheet A4.3 before using it.
+`capture.mjs` signs in, draws an eased pointer and shortcut keycaps (or, on a phone, sends real touches and draws a dot for each finger), and saves 3x frames from the DevTools screencast with the time of each step. `edit.py` cuts a take to length, eases a camera onto what matters, dissolves the end into the first frame and saves the poster. `encode.sh` codes both ends of the loop alike so it loops without a jump. Datum words its answer differently each run, so check a take's answer against sheet A4.3 before using it.
 
 ## Commits and pull requests
 
