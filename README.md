@@ -27,7 +27,8 @@ public/            everything that's served
   fonts/           Barlow, latin subset
   img/             Leaderline screenshots, light and dark versions
   og.png           the card shown when the link is shared
-docs/              images for this README (not deployed)
+  resume.pdf       the résumé the page links to
+docs/              images for this README and the five-second test (not deployed)
 wrangler.jsonc     Cloudflare Workers config: serves public/ at spencerarbour.com
 ```
 
@@ -44,6 +45,30 @@ Then open http://localhost:8080.
 Every push to `main` deploys to Cloudflare Workers through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), using the `CLOUDFLARE_API_TOKEN` repository secret. `npx wrangler deploy` does the same by hand.
 
 To add a project to the page, copy the `<article class="project">` block in `public/index.html`.
+
+## Commits and pull requests
+
+Commit titles are `prefix: description`, in lower case. Full list of prefixes:
+
+- `feat`: a new part of the page
+- `fix`: something that was broken
+- `content`: words, images or the résumé
+- `style`: how something looks, with no change to what it says
+- `docs`: this README and `docs/`
+- `ci`: the deploy workflow
+- `chore`: configuration and housekeeping
+
+Pull requests fill in [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
+
+## Measure
+
+The page has one job: get a hiring manager to open the résumé or send an email. Three things show whether it does.
+
+- **Visits.** Cloudflare Web Analytics is turned on for the zone with automatic setup, so its beacon is added at the edge. There's nothing for it in this repo, and it sets no cookies. Look under Analytics & Logs → Web Analytics in the Cloudflare dashboard.
+- **Where visits came from.** LinkedIn and most mail clients strip the referrer, so add `?ref=<where>` to every link I send out, for example `https://spencerarbour.com/?ref=higharc` or `?ref=linkedin-note`. The query string is visible in the zone's HTTP traffic analytics, filtered by query.
+- **Résumé opens.** Requests for `/resume.pdf` in the zone's HTTP traffic, filtered by path. Scanners hit this site constantly, so read the count next to the visit count, not alone.
+
+Traffic is a few dozen visits a month, far too little for A/B tests. Change things on purpose, then check with the [five-second test](docs/five-second-test.md).
 
 ## Credits
 
