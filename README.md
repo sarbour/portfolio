@@ -26,10 +26,10 @@ public/            everything that's served
   styles.css       all of the styling
   fonts/           Barlow, latin subset
   img/             Leaderline screenshots, light and dark versions
-  video/           the Datum loop, light and dark: MP4, WebM and a WebP poster each
+  video/           the Datum and walkthrough loops, light and dark: MP4, WebM and a WebP poster each
   og.png           the card shown when the link is shared
   resume.pdf       the résumé the page links to
-docs/              README images, the share card's and the Datum loop's sources, the five-second test (not deployed)
+docs/              README images, the share card's and the videos' sources, the five-second test (not deployed)
 wrangler.jsonc     Cloudflare Workers config: serves public/ at spencerarbour.com
 ```
 
@@ -55,21 +55,27 @@ To add a project to the page, copy the `<article class="project">` block in `pub
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot=public/og.png "file://$PWD/docs/og.html"
 ```
 
-## Datum loop
+## Videos
 
-`public/video/` holds a 20-second silent loop of Datum answering "What size is the front door?" in Leaderline, with the American Farmhouse sample set. The page loads it only when it's near the screen, and shows the poster instead for anyone with reduced motion turned on.
+`public/video/` holds two silent loops of Leaderline with the American Farmhouse sample set, light and dark, each as MP4, WebM and a WebP poster:
 
-It's a real run, not a mock-up. To make it again, start Leaderline on the stand-in sign-in with `ANTHROPIC_API_KEY` set (its `run-leaderline` skill says how). Then, from the repository root, work in a scratch folder, since each take is several hundred MB, and run these for `light`, then again for `dark`:
+- `datum-*`: Datum answers "What size is the front door?" and its citation opens the door schedule on sheet A4.3 (about 20 s).
+- `walkthrough-*`: the library as thumbnails and as a list, a sheet pinched in and panned, and another found with ⌘K (about 20 s).
+
+The page loads each only when it's near the screen, and shows the poster instead for anyone with reduced motion turned on.
+
+They're real runs, not mock-ups. To make one again, start Leaderline on the stand-in sign-in (its `run-leaderline` skill says how; Datum also needs `ANTHROPIC_API_KEY`). Then, from the repository root, work in a scratch folder, since each take is several hundred MB:
 
 ```bash
 REPO=$PWD && cd "$(mktemp -d)"
-LEADERLINE=~/Dev/plans node $REPO/docs/datum-loop/record.mjs light "What size is the front door?"
-python3 $REPO/docs/datum-loop/edit.py take-light
-ffmpeg -i take-light/master.mkv -force_key_frames "expr:eq(n,0)+eq(n,579)" -c:v libx264 -preset veryslow -tune animation -crf 35 -x264-params "keyint=600:min-keyint=30:zones=0,0,q=22/579,586,q=22" -pix_fmt yuv420p -movflags +faststart -an $REPO/public/video/datum-light.mp4
-ffmpeg -i take-light/master.mkv -force_key_frames 0,19.35 -c:v libvpx-vp9 -b:v 0 -crf 53 -row-mt 1 -cpu-used 1 -g 300 -pix_fmt yuv420p -an $REPO/public/video/datum-light.webm
+LEADERLINE=~/Dev/plans node $REPO/docs/videos/record-nav.mjs light
+python3 $REPO/docs/videos/edit.py nav-light
+sh $REPO/docs/videos/encode.sh nav-light $REPO/public/video/walkthrough-light
 ```
 
-`record.mjs` asks Claude once and saves 3x frames with the time of each step; `edit.py` cuts them to length, eases a camera onto the question, the answer and the cited spot, and dissolves the end into the first frame. The extra keyframe near the end makes both ends of the loop equally sharp. Check the answer against sheet A4.3 before using a take: Datum words it differently each run. The poster is a WebP of the answer frame, about 7.3 s in.
+For the Datum loop, record with `record-datum.mjs light "What size is the front door?"`, then edit and encode `datum-light` the same way. Repeat each for `dark`.
+
+`capture.mjs` signs in, draws an eased pointer and shortcut keycaps, and saves 3x frames from the DevTools screencast with the time of each step. `edit.py` cuts a take to length, eases a camera onto what matters, dissolves the end into the first frame and saves the poster. `encode.sh` codes both ends of the loop alike so it loops without a jump. Datum words its answer differently each run, so check a take's answer against sheet A4.3 before using it.
 
 ## Commits and pull requests
 
