@@ -1,6 +1,7 @@
 // Static site on Cloudflare Workers: `npx wrangler deploy` uploads ./public.
 {
   "name": "spencerarbour",
+  "account_id": "f1c48daac894b367dccbef57e577c5b7",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public" },
   "routes": [
