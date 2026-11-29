@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Spencer Arbour</title>
-  <meta name="description" content="Software engineer building AI for construction. Former structural engineer. Creator of Leaderline.">
+  <meta name="description" content="Software engineer building AI agents for construction: production agents at Klutch AI, and Leaderline, an app that reads drawing sets. Former structural engineer.">
   <meta property="og:title" content="Spencer Arbour">
-  <meta property="og:description" content="Software engineer building AI for construction. Former structural engineer. Creator of Leaderline.">
+  <meta property="og:description" content="Software engineer building AI agents for construction: production agents at Klutch AI, and Leaderline, an app that reads drawing sets. Former structural engineer.">
   <meta property="og:image" content="https://spencerarbour.com/og.png">
   <meta property="og:url" content="https://spencerarbour.com/">
   <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
@@ -17,6 +17,24 @@
   <link rel="preload" href="/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Spencer Arbour",
+    "url": "https://spencerarbour.com/",
+    "jobTitle": "Software Engineer",
+    "description": "Software engineer building AI agents for construction. Former structural engineer.",
+    "worksFor": { "@type": "Organization", "name": "Klutch AI", "url": "https://klutch.ai" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Seattle", "addressRegion": "WA", "addressCountry": "US" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign" },
+      { "@type": "CollegeOrUniversity", "name": "Washington State University" }
+    ],
+    "knowsAbout": ["AI agents", "LLM evaluation", "Construction drawings", "Structural engineering"],
+    "sameAs": ["https://www.linkedin.com/in/spencer-arbour", "https://github.com/sarbour"]
+  }
+  </script>
 </head>
 <body>
   <header class="masthead">
@@ -36,8 +54,13 @@
 
   <header class="intro">
     <h1>Spencer Arbour</h1>
-    <p class="lede">Software engineer building AI for construction. Before software I was a structural engineer and a construction office engineer, so I've spent years reading drawing sets. Now I build software that reads them too.</p>
-    <p class="place">Seattle, WA</p>
+    <p class="lede">Software engineer building AI agents for construction. I ship production agents at Klutch AI, and I built <a href="#leaderline">Leaderline</a>, an app that reads construction drawing sets and answers questions about them, in the app or from Claude and ChatGPT over MCP. Before software I was a structural engineer, so I've spent years reading drawings. Now I build software that reads them too.</p>
+    <p class="cta">
+      <a class="cta-primary" href="/resume.pdf">Résumé <span class="label">PDF</span></a>
+      <a href="mailto:spen.arbour@gmail.com">Email me</a>
+      <a href="https://leaderline.io">Try Leaderline</a>
+    </p>
+    <p class="place">Seattle, WA&nbsp;· Open to AI engineering roles in Seattle, remote, NYC or SF</p>
   </header>
 
   <main>
@@ -53,15 +76,27 @@
           </div>
         </header>
 
-        <p class="lede">A web app for construction drawing sets. Upload a PDF, and every page is filed as a sheet under its discipline, compared with the issue before it, and read into a 3D model of the building. The model comes from the drawing's own lines and words, with nothing modelled by hand.</p>
+        <p class="lede">A web app for construction drawing sets. Upload a PDF, and every page is filed as a sheet under its discipline, compared with the issue before it, and read into a 3D model of the building. The model comes from the drawing's own lines and words, with nothing modeled by hand. Datum, its assistant, answers questions about the set with each fact cited to its place on a sheet.</p>
 
         <figure class="wide">
           <picture>
             <source srcset="/img/leaderline-model-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="/img/leaderline-model.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt="Leaderline's 3D view of a two-storey farmhouse, raised from its floor plans, with level lines labelled ROOF RIDGE +29'-2&quot;, ROOF EAVE +20'-0&quot;, 2ND FLOOR +10'-0&quot; and 1ST FLOOR +0'-0&quot;.">
+            <img src="/img/leaderline-model.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt="Leaderline's 3D view of a two-story farmhouse, raised from its floor plans, with level lines labeled ROOF RIDGE +29'-2&quot;, ROOF EAVE +20'-0&quot;, 2ND FLOOR +10'-0&quot; and 1ST FLOOR +0'-0&quot;.">
           </picture>
           <figcaption>The sample set raised into 3D. Walls come from the heaviest line weight on each plan, floor heights from the level marks on the sections, and the roof from its slope symbols.</figcaption>
         </figure>
+
+        <section class="agents" aria-labelledby="datum">
+          <h4 id="datum" class="subhead">Datum: ask the drawings a question</h4>
+          <p>Datum is Leaderline's built-in AI assistant. Ask it what a builder would ask, like “Which window goes in Room 201?” or “How many doors are on the second floor?”, and it answers from the drawings themselves. Every fact links to the exact spot on the sheet where it's written, so it can be checked in one tap. When the drawings don't say, Datum says so instead of guessing.</p>
+          <h4 class="subhead">Use it from Claude or ChatGPT</h4>
+          <p>Leaderline also plugs into Claude and ChatGPT through MCP, the standard way AI assistants connect to other apps. Someone can ask their own assistant about a project, have it draft an RFI (a formal question to the architect) or count the doors and windows, and see the cited spot on the drawing right in the chat. Assistants only see the projects that person can open, and they can't change anything unless the person allows it.</p>
+          <figure>
+            <img src="/img/leaderline-mcp-place.webp" width="772" height="408" loading="lazy" decoding="async" alt="An assistant's chat showing a Leaderline view of sheet A1.2, 1st Floor Plan, zoomed to the word KITCHEN boxed in red, with an Open in Leaderline button.">
+            <figcaption>An answer's source, shown on the drawing inside an AI assistant's chat.</figcaption>
+          </figure>
+          <p class="proof"><span class="label">How well it works</span> On 41 test questions with known answers, Datum got 97% of the facts right, and Claude connected through MCP did about as well. On 15 questions about a 329-page commercial drawing set it had never seen, Claude got every answer right.</p>
+        </section>
 
         <dl class="features">
           <div>
@@ -78,11 +113,7 @@
           </div>
           <div>
             <dt>Every reading is checked</dt>
-            <dd>Each value is held against something read separately. Level marks are checked against the sheet's scale, dimensions against height differences, and stair risers against floor-to-floor heights. On the sample set the ridge and hips land within half an inch of the drawing.</dd>
-          </div>
-          <div>
-            <dt>Agents</dt>
-            <dd>Claude and ChatGPT can connect over MCP through read-only tools. They answer questions about a set as well as Datum, the in-app assistant, on a judged set of questions.</dd>
+            <dd>Each value is held against something read separately. Level marks are checked against the sheet's scale, dimensions against height differences, and stair risers against floor-to-floor heights.</dd>
           </div>
         </dl>
 
@@ -103,15 +134,7 @@
           </figure>
         </div>
 
-        <figure class="wide">
-          <picture>
-            <source srcset="/img/leaderline-roof-report-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="/img/leaderline-roof-report.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The Roof report: planes by pitch with eave and top heights, edge lengths by type, and how far the computed hip and ridge land from the ones drawn.">
-          </picture>
-          <figcaption>The roof report. Ridges and hips aren't read from the drawing; they come from where the planes meet, and how far they land from the drawn ones is shown as a check.</figcaption>
-        </figure>
-
-        <p class="stack"><span class="label">Built with</span> React, TypeScript, PDF.js and three.js&nbsp;· NestJS, a BullMQ worker, PostgreSQL&nbsp;· S3-compatible storage&nbsp;· OIDC sign-in&nbsp;· Render</p>
+        <p class="stack"><span class="label">Built with</span> React, TypeScript, PDF.js and three.js&nbsp;· NestJS, a BullMQ worker, PostgreSQL + pgvector&nbsp;· Claude API, MCP&nbsp;· S3-compatible storage&nbsp;· OIDC sign-in&nbsp;· Render</p>
       </article>
     </section>
 
@@ -122,7 +145,7 @@
           <div class="role-head"><h3>Software Engineer, <a href="https://klutch.ai">Klutch AI</a></h3><span class="label">2024 – now</span></div>
           <p>Construction management software for homebuilders. I build its AI agent platform and its financial core.</p>
           <ul class="highlights">
-            <li><strong>Bob AI.</strong> Production agents that make live schedule, budget and financial changes for builders. I rewrote it to stream its answers, added confirm-and-undo for high-stakes writes across web, mobile and chat, and gave conversations durable memory.</li>
+            <li><strong>Bob AI.</strong> Production agents that make live schedule, budget and financial changes for builders. I rewrote it to stream its answers, added confirm-and-undo for high-stakes writes across web, mobile and chat, and gave conversations durable memory. Changes ship behind a nightly eval canary and a PR-gated eval check that I built.</li>
             <li><strong>Financials.</strong> The AI budget module, grounded in the cost catalog by vector search; purchase orders end to end; client invoicing with deposits, draws and retainage; and the bills inbox.</li>
             <li><strong>Plan detection.</strong> A computer-vision service I built alone (YOLOv8, SegFormer, OCR) that turns 2D plan sheets into structured geometry, starting with callouts.</li>
           </ul>
