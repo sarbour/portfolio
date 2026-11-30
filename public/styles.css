@@ -78,6 +78,17 @@ p, dd, figcaption { text-wrap: pretty; }
   font-variant-numeric: tabular-nums;
   margin: 0;
 }
+/* Beta, stamped like PRELIMINARY on a sheet: ink, not redline, since the redline box is the call to action's */
+.stamp {
+  display: inline-block;
+  padding: 0 0.375em;
+  margin-right: 0.25em;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.5;
+}
 .lede { font-size: 1.1875rem; max-width: 40rem; }
 
 /* Masthead */
@@ -166,11 +177,34 @@ figcaption { margin-top: 0.625rem; font-size: 0.9375rem; color: var(--muted); ma
 .works-with svg { width: 1.375rem; height: 1.375rem; flex: none; fill: currentColor; }
 .works-with .note { margin: 0.5rem 0 0; font-size: 0.9375rem; color: var(--muted); max-width: 40rem; }
 
-/* Datum and MCP: a sub-section of the project, set off by a redline rule like a detail callout's leader */
-.agents { margin: 3rem 0; padding-left: 1.25rem; border-left: var(--heavy) solid var(--redline); }
+/* Datum and MCP: a sub-section of the project, each part titled the way a drawing titles a detail:
+   a numbered bubble on a heavy line that runs from its edge, the title above the line and a note beneath */
+.agents { margin: 3rem 0; }
 .agents > p { max-width: 40rem; }
-.subhead { font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 0.75rem; }
-.agents > p + .subhead { margin-top: 2rem; }
+.subhead { font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0; }
+.detail-title { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: end; margin: 3rem 0 1rem; }
+.detail-title:first-child { margin-top: 0; }
+.detail-title .subhead { padding: 0 0 0.25rem 0.75rem; border-bottom: var(--heavy) solid var(--ink); }
+.detail-title .label { grid-column: 2; padding: 0.25rem 0 0 0.75rem; }
+/* The mark sits centered on the line, which is the title's bottom edge */
+.detail-title .bubble, .detail-title .datum-mark {
+  grid-row: 1; align-self: end;
+  width: 2.25rem; height: 2.25rem;
+  transform: translateY(calc(50% - var(--heavy) / 2));
+}
+.detail-title .bubble {
+  display: grid; place-items: center;
+  border: 1px solid var(--ink); border-radius: 50%;
+  font: 600 1.0625rem/1 "Barlow Condensed", Barlow, sans-serif; /* lettered in ink, so the redline numbers stay the sections' */
+}
+/* Datum's own title is a level line instead: the datum symbol on a thin dash-dot line that runs
+   from its center, with the name above the line and the note below, as a drawing marks an elevation */
+.level .datum-mark { position: relative; z-index: 1; transform: translateY(calc(50% - 0.5px)); color: var(--ink); }
+.level .subhead {
+  margin-left: -1.125rem; padding-left: 1.875rem; /* the line starts at the symbol's center */
+  border-bottom: 0;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 24px, transparent 24px 30px, var(--ink) 30px 34px, transparent 34px 40px) left bottom / 100% 1px no-repeat;
+}
 .agents figure { max-width: 40rem; }
 /* A loop plays over its poster, which shows until the first frame and stays for reduced motion */
 .loop-frame { position: relative; }

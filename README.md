@@ -14,6 +14,7 @@ My personal site, featuring [Leaderline](https://leaderline.io), a web app I'm b
 The page is laid out like a construction drawing sheet, because that's where I come from: before software I was a structural engineer and a construction office engineer.
 
 - **The mark** is a detail-callout bubble, the split circle a drawing uses to say "detail S, on sheet A". Its letters are single strokes, the way hand drafting was lettered. It draws itself once when the page loads (ring, then bar, then letters), and is shown finished for anyone who has reduced motion turned on.
+- **Sub-section titles** follow drawing symbols. Datum's sits on a dash-dot level line from a datum symbol, the way a drawing marks an elevation; the MCP part is a detail title, a lettered bubble on a heavy line. Lines are 2px (heavy) or 1px (thin). Only the section titles are numbered, in redline; details are lettered in ink so the two don't compete.
 - **The footer** is a sheet's title block: drawn by, sheet title, sheet number, with the mark where a firm's logo would sit.
 - **Colour** is paper, ink and one redline accent, the colour of markups. Every colour is a token with a light and a dark value, and the page follows the system theme, screenshots included.
 - **Type** is Barlow and Barlow Condensed, hosted with the site. The face used for the name is preloaded so it doesn't swap in late.
