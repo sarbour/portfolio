@@ -78,6 +78,17 @@ p, dd, figcaption { text-wrap: pretty; }
   font-variant-numeric: tabular-nums;
   margin: 0;
 }
+/* Beta, stamped like PRELIMINARY on a sheet: ink, not redline, since the redline box is the call to action's */
+.stamp {
+  display: inline-block;
+  padding: 0 0.375em;
+  margin-right: 0.25em;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.5;
+}
 .lede { font-size: 1.1875rem; max-width: 40rem; }
 
 /* Masthead */
